@@ -118,9 +118,9 @@ textarea {
 
 .hero {
   position: relative;
-  min-height: 92svh;
+  height: min(92svh, 56.25vw);
   overflow: hidden;
-  background: var(--ink);
+  background: #000;
 }
 
 .hero-video,
@@ -132,7 +132,8 @@ textarea {
 }
 
 .hero-video {
-  object-fit: cover;
+  object-fit: contain;
+  background: #000;
 }
 
 .hero-shade {
@@ -920,7 +921,7 @@ textarea {
   }
 
   .hero {
-    min-height: 78svh;
+    height: min(78svh, 56.25vw);
   }
 
   .scroll-cue {

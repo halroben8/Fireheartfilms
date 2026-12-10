@@ -27,7 +27,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<number | null>(null);
   const [activeReel, setActiveReel] = useState<number | null>(null);
-  const [formState, setFormState] = useState<"idle" | "success" | "error">("idle");
+  const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const year = useMemo(() => new Date().getFullYear(), []);
 
   useEffect(() => {
@@ -41,16 +41,42 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeImage]);
 
-  const submitContact = (event: FormEvent<HTMLFormElement>) => {
+  const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (!data.get("name") || !data.get("email") || !data.get("consent")) {
+    if (!data.get("name") || !data.get("email") || !data.get("description") || !data.get("consent")) {
       setFormState("error");
       return;
     }
-    setFormState("success");
-    form.reset();
+    setFormState("sending");
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/michael.benia@mail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New Fireheart Films project inquiry from ${data.get("name")}`,
+          _cc: "Dakotaward11@mail.com",
+          _replyto: data.get("email"),
+          _template: "table",
+          _captcha: "false",
+          Name: data.get("name"),
+          Email: data.get("email"),
+          Phone: data.get("phone") || "",
+          Organization: data.get("organization") || "",
+          "Project type": data.get("projectType") || "",
+          "Estimated timeline": data.get("timeline") || "",
+          "Estimated budget": data.get("budget") || "",
+          "Reference link": data.get("reference") || "",
+          "Project description": data.get("description"),
+        }),
+      });
+      if (!response.ok) throw new Error("Inquiry send failed");
+      setFormState("success");
+      form.reset();
+    } catch {
+      setFormState("error");
+    }
   };
 
   const socialLinks = Object.entries(company.social).filter(([, url]) => Boolean(url));
@@ -309,11 +335,11 @@ export default function Home() {
               <input name="consent" type="checkbox" required />
               <span>I consent to Fireheart Films contacting me about this project.</span>
             </label>
-            <button className="button primary wide" type="submit">
-              Send Project Inquiry
+            <button className="button primary wide" type="submit" disabled={formState === "sending"}>
+              {formState === "sending" ? "Sending..." : "Send Project Inquiry"}
             </button>
-            {formState === "success" && <p className="form-message success">Thank you. Your inquiry is ready to send once email handling is connected.</p>}
-            {formState === "error" && <p className="form-message error">Please complete the required fields and consent checkbox.</p>}
+            {formState === "success" && <p className="form-message success">Thank you. Your inquiry has been sent — we will be in touch about your project.</p>}
+            {formState === "error" && <p className="form-message error">Something went wrong, or a required field is missing. Please check the form and try again, or email michael.benia@mail.com directly.</p>}
           </form>
         </section>
       </main>

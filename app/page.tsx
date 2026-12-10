@@ -339,7 +339,7 @@ export default function Home() {
               {formState === "sending" ? "Sending..." : "Send Project Inquiry"}
             </button>
             {formState === "success" && <p className="form-message success">Thank you. Your inquiry has been sent — we will be in touch about your project.</p>}
-            {formState === "error" && <p className="form-message error">Something went wrong, or a required field is missing. Please check the form and try again, or email michael.benia@mail.com directly.</p>}
+            {formState === "error" && <p className="form-message error">Something went wrong, or a required field is missing. Please check the form and try again.</p>}
           </form>
         </section>
       </main>

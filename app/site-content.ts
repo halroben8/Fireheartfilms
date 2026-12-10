@@ -2,7 +2,7 @@ export const company = {
   // Edit company description, contact details, and social links here.
   name: "Fireheart Films",
   location: "Kingston, Ontario, Canada",
-  email: "michael.benia@mail.com",
+  email: "",
   phone: "",
   social: {
     instagram: "",

@@ -123,7 +123,6 @@ textarea {
   background: #000;
 }
 
-.hero-video,
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -132,6 +131,20 @@ textarea {
 }
 
 .hero-video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  /* Size the element to the video's own 16:9 frame, centred in the hero,
+     instead of stretching it over the whole hero. When the hero is wider
+     than 16:9 the old full-size element left the actual picture floating
+     in the middle with black bars inside the element — and the side
+     feather, anchored to the element's edges, faded the empty bars while
+     the picture's own edges stayed hard lines. With the element matching
+     the frame, the feather lands on the picture itself in any viewport. */
+  width: min(100%, calc(92svh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
   object-fit: contain;
   background: #000;
   /* Heavy feather on the left and right edges only (Michael, 2026-12-10):

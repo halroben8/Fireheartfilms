@@ -56,7 +56,7 @@ export default function Home() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `New Fireheart Films project inquiry from ${data.get("name")}`,
-          _cc: "Dakotaward11@mail.com",
+          _cc: "Dakotaward11@gmail.com",
           _replyto: data.get("email"),
           _template: "table",
           _captcha: "false",

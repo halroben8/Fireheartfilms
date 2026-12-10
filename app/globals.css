@@ -134,6 +134,11 @@ textarea {
 .hero-video {
   object-fit: contain;
   background: #000;
+  /* Heavy feather on the left and right edges only (Michael, 2026-12-10):
+     the video fades into the black hero background instead of ending in a
+     hard vertical line. Top and bottom edges are deliberately untouched. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 
 .hero-shade {

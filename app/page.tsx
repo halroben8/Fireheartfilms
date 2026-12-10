@@ -155,11 +155,11 @@ export default function Home() {
           </div>
           <div className="featured-grid">
             {featuredProjects.map((project, index) => (
-              <article className={index === 0 ? "project-card project-card-large" : "project-card"} key={project.title}>
+              <article className={index === 0 ? "project-card project-card-large" : "project-card"} key={project.image}>
                 <img src={project.image} alt="" loading={index === 0 ? "eager" : "lazy"} />
                 <div className="project-copy">
                   <span>{project.type}</span>
-                  <h3>{project.title}</h3>
+                  {project.title ? <h3>{project.title}</h3> : null}
                   <p>{project.description}</p>
                   <a href="#contact">Discuss a similar project</a>
                 </div>

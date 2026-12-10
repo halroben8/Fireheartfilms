@@ -34,7 +34,9 @@ export const featuredProjects = [
       "Five women recount their harrowing yet transformative journeys through incarceration at Kingston's former Prison for Women, revealing the resilience, solidarity, and strength that helped them reclaim their lives.",
   },
   {
-    title: "Pedal Works Cafe & Studios",
+    // Title removed at Michael's request (2026-12-10) — the card shows the
+    // series label and description only. Empty title = no heading rendered.
+    title: "",
     type: "Commercial Film Series",
     image: "/media/images/interview-setup.webp",
     description:
